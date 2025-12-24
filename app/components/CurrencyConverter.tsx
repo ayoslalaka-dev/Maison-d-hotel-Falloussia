@@ -77,8 +77,9 @@ export default function CurrencyConverter() {
         }
         .form-input {
           padding: 0.6rem;
-          border: 1px solid #ddd;
+          border: 1px solid #f7f7f7ff;
           border-radius: 6px;
+          color : black;
         }
         .conversion-result {
           display: flex;
@@ -94,7 +95,7 @@ export default function CurrencyConverter() {
         .result-value {
           font-weight: 700;
           font-size: 1.2rem;
-          color: var(--color-primary);
+          color: red;
         }
       `}</style>
         </div>

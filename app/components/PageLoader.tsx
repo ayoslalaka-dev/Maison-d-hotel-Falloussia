@@ -24,13 +24,6 @@ export default function PageLoader() {
     return (
         <div id="page-loader" className={loading ? '' : 'hidden'}>
             <div className="loader-content">
-                <div className="loader-image-wrapper">
-                    <img
-                        src="/maroon-castle.png"
-                        alt="Riad Felloussia Logo"
-                        className="loader-castle-img"
-                    />
-                </div>
                 <div className="loader-logo">Riad Felloussia</div>
                 <div className="loader-line"></div>
             </div>

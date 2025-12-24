@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Riad de charme Meknes"
   ].join(", "),
   authors: [{ name: "Riad Felloussia" }],
-  viewport: "width=device-width, initial-scale=1",
   robots: {
     index: true,
     follow: true,

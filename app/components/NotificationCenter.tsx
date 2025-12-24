@@ -11,7 +11,11 @@ interface Notification {
     time: string;
 }
 
-export default function NotificationCenter() {
+interface NotificationCenterProps {
+    isScrolled?: boolean;
+}
+
+export default function NotificationCenter({ isScrolled = false }: NotificationCenterProps) {
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [isOpen, setIsOpen] = useState(false);
     const [hasNew, setHasNew] = useState(false);
@@ -47,7 +51,7 @@ export default function NotificationCenter() {
     return (
         <div className="notification-center">
             <button
-                className={`notif-trigger ${hasNew ? 'pulse' : ''}`}
+                className={`notif-trigger ${hasNew ? 'pulse' : ''} ${isScrolled ? 'scrolled' : ''}`}
                 onClick={() => { setIsOpen(!isOpen); setHasNew(false); }}
                 aria-label="Notifications"
             >
@@ -89,9 +93,7 @@ export default function NotificationCenter() {
 
             <style jsx>{`
                 .notification-center {
-                    position: fixed;
-                    top: 1.5rem;
-                    right: 6rem; /* Shifted to avoid overlap with other elements if any */
+                    position: relative;
                     z-index: 1100;
                 }
 
@@ -111,7 +113,7 @@ export default function NotificationCenter() {
                     position: relative;
                 }
 
-                .scrolled .notif-trigger {
+                .notif-trigger.scrolled {
                     color: var(--color-dark);
                     background: rgba(0, 0, 0, 0.05);
                     border-color: rgba(0, 0, 0, 0.1);
@@ -262,12 +264,8 @@ export default function NotificationCenter() {
                 }
 
                 @media (max-width: 768px) {
-                    .notification-center {
-                        top: 1rem;
-                        right: 4.5rem;
-                    }
                     .notif-panel {
-                        right: -4.5rem;
+                        right: 0;
                         width: 290px;
                     }
                 }

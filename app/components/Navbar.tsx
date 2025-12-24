@@ -81,7 +81,7 @@ export default function Navbar() {
 
         {/* CTA & Notifications */}
         <div className="navbar-actions animate-fade-scale" style={{ animationDelay: '0.6s' }}>
-          <NotificationCenter />
+          <NotificationCenter isScrolled={scrolled} />
           <Link href="#reserver" className="btn btn-primary navbar-cta">
             Réserver
           </Link>
@@ -118,12 +118,12 @@ export default function Navbar() {
 
       <style jsx>{`
         .navbar {
-          position: fixed;
           top: 0;
           left: 0;
           right: 0;
           z-index: 1000;
           background: transparent;
+          background color:white;
           transition: background 0.3s ease, padding 0.3s ease;
           display: flex;
           flex-direction: column;
@@ -137,7 +137,7 @@ export default function Navbar() {
         
         /* Top Bar Styles */
         .top-bar {
-            background: rgba(0,0,0,0.3);
+            background: rgba(253, 253, 253, 0.98);
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding: 0.25rem 0;
             transition: all 0.3s ease;
@@ -145,11 +145,13 @@ export default function Navbar() {
         
         .top-bar.hidden {
             display: none;
+            color : white;
         }
         
         .top-bar-inner {
             display: flex;
-            justify-content: flex-end; /* Align flags to right */
+            justify-content: flex-end; /* Align flags to right */;
+  
         }
         
         .flags-scroller {
@@ -171,8 +173,9 @@ export default function Navbar() {
             width: 26px; /* Small square size */
             height: 26px;
             font-size: 1rem; /* Adjusted emoji size */
-            background: rgba(255, 255, 255, 0.15); /* Semi-transparent box */
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(2, 46, 3, 0.91); /* Semi-transparent box */
+            color:white;
+            border: 1px solid rgba(215, 33, 33, 0.2);
             border-radius: 4px; /* Slight rounding */
             cursor: default;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -182,7 +185,7 @@ export default function Navbar() {
         .flag-icon:hover {
             transform: translateY(-2px);
             background: rgba(255, 255, 255, 0.4);
-            border-color: rgba(255, 255, 255, 0.8);
+            border-color: rgba(22, 69, 3, 0.8);
             box-shadow: 0 4px 6px rgba(0,0,0,0.15);
             z-index: 10;
         }
@@ -191,6 +194,7 @@ export default function Navbar() {
           max-width: 1200px;
           margin: 0 auto;
           padding: 1rem 1.5rem;
+          background-color:white;
           display: flex;
           align-items: center;
           justify-content: space-between;
